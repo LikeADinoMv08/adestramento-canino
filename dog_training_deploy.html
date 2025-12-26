@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adestramento Canino Positivo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div id="root"></div>
+  
+  <script type="module">
+    import React, { useState } from 'https://esm.sh/react@18.2.0';
+    import ReactDOM from 'https://esm.sh/react-dom@18.2.0/client';
+    import * as LucideReact from 'https://esm.sh/lucide-react@0.263.1';
+
+    const { Dog, Brain, TrendingUp, AlertCircle, CheckCircle, Target } = LucideReact;
+
+    const DogTrainingApp = () => {
+      const [step, setStep] = useState('profile');
+      const [dogProfile, setDogProfile] = useState({
+        name: '', age: '', sex: '', castrated: '', size: '', energy: '',
+        breed: '', socialization: '', aloneTime: '', walks: '',
+        environment: '', reactivityFrequency: '', reactivityIntensity: ''
+      });
+      
+      const [triggers, setTriggers] = useState({
+        strangers: false, visitorsHome: false, children: false,
+        sounds: false, otherDogs: false, outdoors: false
+      });
+      
+      const [analysis, setAnalysis] = useState(null);
+      const [trainingPlan, setTrainingPlan] = useState(null);
+      const [currentPhase, setCurrentPhase] = useState(1);
+      const [progress, setProgress] = useState([]);
+
+      const analyzeDog = () => {
+        const types = [];
+        
+        if (dogProfile.reactivityIntensity === 'intense' || dogProfile.socialization === 'poor') {
+          types.push('Medroso');
+        }
+        if (dogProfile.aloneTime === 'many' || dogProfile.reactivityFrequency === 'high') {
+          types.push('Ansioso');
+        }
+        if (triggers.visitorsHome || triggers.sounds) {
+          types.push('Territorial');
+        }
+        if (dogProfile.energy === 'high' && dogProfile.walks === 'few') {
+          types.push('Frustrado');
+        }
+        if (triggers.strangers || triggers.children) {
+          types.push('Reativo por medo');
+        }
+        if (dogProfile.energy === 'high') {
+          types.push('Reativo por excitação');
+        }
+        
+        setAnalysis({
+          types: types.length > 0 ? types : ['Perfil em desenvolvimento'],
+          mainType: types[0] || 'Perfil em desenvolvimento',
+          riskLevel: dogProfile.reactivityIntensity === 'intense' ? 'Alto' : 
+                     dogProfile.reactivityIntensity === 'moderate' ? 'Médio' : 'Baixo'
+        });
+        
+        generateTrainingPlan(types[0] || 'Geral');
+      };
+
+      const generateTrainingPlan = (mainType) => {
+        const plan = {
+          phase1: {
+            title: 'Fase 1 — Autorregulação e Calma',
+            duration: '2-3 semanas',
+            exercises: [
+              {
+                name: 'Exercício de Foco',
+                description: 'Chame o nome do seu cão e recompense quando ele olhar para você.',
+                frequency: '3x ao dia',
+                duration: '5 minutos',
+                completed: false,
+                tips: [
+                  '1. Comece dentro de casa, sem distrações',
+                  '2. Diga o nome do cão UMA vez apenas',
+                  '3. Assim que ele olhar para você, marque com "Sim!" e dê petisco',
+                  '4. Se ele não olhar, não repita - espere alguns segundos',
+                  '5. Aumente gradualmente a distância entre vocês',
+                  '6. Pratique com pequenas distrações'
+                ]
+              },
+              {
+                name: 'Comando de Relaxamento',
+                description: 'Ensine "Calma" ou "Fica" com o cão deitado.',
+                frequency: '2x ao dia',
+                duration: '10 minutos',
+                completed: false,
+                tips: [
+                  '1. Escolha um tapete como "lugar de calma"',
+                  '2. Espere o cão deitar, então diga "Calma" e recompense',
+                  '3. Comece recompensando a cada 3 segundos',
+                  '4. Aumente para 5, 10, 20 segundos',
+                  '5. Recompense apenas quando relaxado',
+                  '6. Pratique em diferentes ambientes'
+                ]
+              },
+              {
+                name: 'Enriquecimento Ambiental',
+                description: 'Ofereça brinquedos interativos, tapetes de farejar.',
+                frequency: 'Diário',
+                duration: '15-30 minutos',
+                completed: false,
+                tips: [
+                  '1. Kong recheado: misture ração com patê, congele',
+                  '2. Tapete de farejar: esconda petiscos',
+                  '3. Caixa de papelão com petiscos',
+                  '4. Garrafas PET com furos',
+                  '5. Alterne brinquedos a cada 3 dias',
+                  '6. Ofereça antes de sair de casa'
+                ]
+              },
+              {
+                name: 'Rotina Previsível',
+                description: 'Mantenha horários fixos.',
+                frequency: 'Sempre',
+                duration: 'Todo dia',
+                completed: false,
+                tips: [
+                  '1. Horário fixo para refeições',
+                  '2. Passeios nos mesmos horários',
+                  '3. Use rituais (guia = passeio)',
+                  '4. Evite surpresas',
+                  '5. Mesmo caminho nos passeios',
+                  '6. Rotinas reduzem ansiedade'
+                ]
+              }
+            ]
+          },
+          phase2: {
+            title: 'Fase 2 — Dessensibilização',
+            duration: '3-4 semanas',
+            exercises: [
+              {
+                name: 'Exposição Gradual',
+                description: 'Mantenha distância segura (50-100m).',
+                frequency: '1x ao dia',
+                duration: '10 minutos',
+                completed: false,
+                tips: [
+                  '1. Identifique zona de conforto',
+                  '2. Comece a 50-100m de distância',
+                  '3. Recompense comportamento calmo',
+                  '4. Se latir, está PERTO DEMAIS',
+                  '5. Apenas 5-10 minutos por sessão',
+                  '6. Termine sempre com sucesso'
+                ]
+              },
+              {
+                name: 'Controle de Distância',
+                description: 'Reduza gradualmente 5-10m por semana.',
+                frequency: 'Durante passeios',
+                duration: '15 minutos',
+                completed: false,
+                tips: [
+                  '1. Só reduza após 5-7 dias de sucesso',
+                  '2. Pequenos incrementos (5-10m)',
+                  '3. Se reagir, volte à distância anterior',
+                  '4. Use guia curta (1,5m)',
+                  '5. Mude direção ANTES da reação',
+                  '6. Recompense olhar voluntário'
+                ]
+              },
+              {
+                name: 'Reforço em Estados Calmos',
+                description: 'Recompense ANTES da reação.',
+                frequency: 'Sempre',
+                duration: 'Contínuo',
+                completed: false,
+                tips: [
+                  '1. Sinais de calma: orelhas relaxadas',
+                  '2. Sinais de alerta: corpo rígido',
+                  '3. Recompense imediatamente',
+                  '4. Sempre leve petiscos',
+                  '5. Use frango, queijo, salsicha',
+                  '6. Nunca após a reação'
+                ]
+              }
+            ]
+          },
+          phase3: {
+            title: 'Fase 3 — Contracondicionamento',
+            duration: '4-6 semanas',
+            exercises: [
+              {
+                name: 'Associação Positiva',
+                description: 'Gatilho = petisco de alto valor.',
+                frequency: 'Durante exposições',
+                duration: '5-10 minutos',
+                completed: false,
+                tips: [
+                  '1. Objetivo: gatilho = comida incrível',
+                  '2. Gatilho aparece → petisco imediato',
+                  '3. Gatilho desaparece → para petiscos',
+                  '4. Use petiscos especiais',
+                  '5. Mantenha distância segura',
+                  '6. Sessões curtas são melhores'
+                ]
+              },
+              {
+                name: 'Recompensa Antecipada',
+                description: 'ANTES da reação, não depois.',
+                frequency: 'Sempre',
+                duration: 'Contínuo',
+                completed: false,
+                tips: [
+                  '1. NUNCA espere latir',
+                  '2. Observe quando percebe o gatilho',
+                  '3. Nesse momento: petisco + elogio',
+                  '4. 2 segundos já é tarde',
+                  '5. Pratique timing com vídeos',
+                  '6. Erro: recompensar durante latido'
+                ]
+              },
+              {
+                name: 'Petiscos de Alto Valor',
+                description: 'Alimentos especiais para treinos.',
+                frequency: 'Durante treinos',
+                duration: 'Conforme necessário',
+                completed: false,
+                tips: [
+                  '1. Liste 5 alimentos que ele AMA',
+                  '2. Ranking: frango > queijo > salsicha',
+                  '3. Pedaços pequenos (tamanho unha)',
+                  '4. Saquinho no bolso',
+                  '5. NUNCA use ração comum',
+                  '6. Gatilho intenso = petisco melhor'
+                ]
+              }
+            ]
+          },
+          phase4: {
+            title: 'Fase 4 — Generalização',
+            duration: '6-8 semanas',
+            exercises: [
+              {
+                name: 'Diferentes Ambientes',
+                description: 'Pratique em locais novos.',
+                frequency: '2-3x por semana',
+                duration: '20 minutos',
+                completed: false,
+                tips: [
+                  '1. Liste 5 ambientes por dificuldade',
+                  '2. Progressão: rua vazia → parque',
+                  '3. Comece com distância grande',
+                  '4. Não assuma transferência automática',
+                  '5. 2-3 sessões de adaptação',
+                  '6. Leve MAIS petiscos'
+                ]
+              },
+              {
+                name: 'Aumento de Dificuldade',
+                description: 'Adicione mais estímulos.',
+                frequency: 'Progressivamente',
+                duration: 'Variável',
+                completed: false,
+                tips: [
+                  '1. Regra 3D: distância/duração/distração',
+                  '2. Uma variável por semana',
+                  '3. Progressão gradual',
+                  '4. Nunca após dia ruim',
+                  '5. Se falhar, volte ao anterior',
+                  '6. Esta fase leva meses'
+                ]
+              },
+              {
+                name: 'Redução de Reforços',
+                description: 'Diminua frequência de petiscos.',
+                frequency: 'Gradual',
+                duration: 'Contínuo',
+                completed: false,
+                tips: [
+                  '1. Após 80% de sucesso',
+                  '2. 1 petisco a cada 2 reações',
+                  '3. Depois aleatoriamente',
+                  '4. Mantenha alto valor ocasional',
+                  '5. Situações difíceis: volte sempre',
+                  '6. NUNCA elimine completamente'
+                ]
+              }
+            ]
+          }
+        };
+        setTrainingPlan(plan);
+      };
+
+      const completeExercise = (phase, idx) => {
+        const newPlan = { ...trainingPlan };
+        newPlan[`phase${phase}`].exercises[idx].completed = 
+          !newPlan[`phase${phase}`].exercises[idx].completed;
+        setTrainingPlan(newPlan);
+        
+        setProgress([...progress, {
+          date: new Date().toLocaleDateString('pt-BR'),
+          phase: phase,
+          exercise: newPlan[`phase${phase}`].exercises[idx].name
+        }]);
+      };
+
+      const renderProfile = () => (
+        React.createElement('div', { className: 'space-y-6' },
+          React.createElement('div', { className: 'bg-blue-50 border-l-4 border-blue-500 p-4 rounded' },
+            React.createElement('div', { className: 'flex items-start' },
+              React.createElement(Dog, { className: 'w-6 h-6 text-blue-500 mr-3 mt-1' }),
+              React.createElement('div', null,
+                React.createElement('h3', { className: 'font-bold text-blue-900' }, 'Vamos conhecer seu cachorro'),
+                React.createElement('p', { className: 'text-sm text-blue-800 mt-1' }, 
+                  'Essas informações nos ajudarão a criar um plano personalizado.')
+              )
+            )
+          ),
+          React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-4' },
+            React.createElement('div', null,
+              React.createElement('label', { className: 'block text-sm font-medium mb-2' }, 'Nome do cachorro'),
+              React.createElement('input', {
+                type: 'text',
+                value: dogProfile.name,
+                onChange: (e) => setDogProfile({...dogProfile, name: e.target.value}),
+                className: 'w-full p-2 border rounded',
+                placeholder: 'Rex, Luna, Bob...'
+              })
+            ),
+            React.createElement('div', null,
+              React.createElement('label', { className: 'block text-sm font-medium mb-2' }, 'Idade'),
+              React.createElement('select', {
+                value: dogProfile.age,
+                onChange: (e) => setDogProfile({...dogProfile, age: e.target.value}),
+                className: 'w-full p-2 border rounded'
+              },
+                React.createElement('option', { value: '' }, 'Selecione'),
+                React.createElement('option', { value: 'puppy' }, 'Filhote (até 1 ano)'),
+                React.createElement('option', { value: 'young' }, 'Jovem (1-3 anos)'),
+                React.createElement('option', { value: 'adult' }, 'Adulto (3-7 anos)'),
+                React.createElement('option', { value: 'senior' }, 'Idoso (7+ anos)')
+              )
+            ),
+            React.createElement('div', null,
+              React.createElement('label', { className: 'block text-sm font-medium mb-2' }, 'Sexo e Castração'),
+              React.createElement('select', {
+                value: dogProfile.castrated,
+                onChange: (e) => setDogProfile({...dogProfile, castrated: e.target.value}),
+                className: 'w-full p-2 border rounded'
+              },
+                React.createElement('option', { value: '' }, 'Selecione'),
+                React.createElement('option', { value: 'male-castrated' }, 'Macho castrado'),
+                React.createElement('option', { value: 'male-intact' }, 'Macho não castrado'),
+                React.createElement('option', { value: 'female-castrated' }, 'Fêmea castrada'),
+                React.createElement('option', { value: 'female-intact' }, 'Fêmea não castrada')
+              )
+            )
+          ),
+          React.createElement('button', {
+            onClick: () => setStep('triggers'),
+            disabled: !dogProfile.name || !dogProfile.age,
+            className: 'w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 disabled:bg-gray-300'
+          }, 'Próximo: Identificar Gatilhos')
+        )
+      );
+
+      return React.createElement('div', { className: 'min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 p-4' },
+        React.createElement('div', { className: 'max-w-4xl mx-auto' },
+          React.createElement('div', { className: 'bg-white rounded-2xl shadow-xl p-6 md:p-8' },
+            React.createElement('div', { className: 'flex items-center justify-center mb-6' },
+              React.createElement(Dog, { className: 'w-12 h-12 text-blue-600 mr-3' }),
+              React.createElement('div', null,
+                React.createElement('h1', { className: 'text-3xl font-bold' }, 'Adestramento Canino Positivo'),
+                React.createElement('p', { className: 'text-sm text-gray-600' }, 'Treino baseado em reforço positivo')
+              )
+            ),
+            step === 'profile' && renderProfile()
+          )
+        )
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(React.createElement(DogTrainingApp));
+  </script>
+</body>
+</html>
